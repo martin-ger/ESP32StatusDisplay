@@ -1,0 +1,13 @@
+# ESP32-C3 target overrides
+
+# Max CPU frequency on C3 is 160 MHz
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_160=y
+
+# Console (logs) go to UART0 only — read with `idf.py monitor`.
+CONFIG_ESP_CONSOLE_UART_DEFAULT=y
+
+# Disable the secondary USB-Serial-JTAG console so NO log output is mirrored
+# onto the USB CDC port. That leaves the USB-Serial-JTAG peripheral free for
+# json_serial_task to read JSON input from the Python client (/dev/ttyACM0).
+CONFIG_ESP_CONSOLE_SECONDARY_USB_SERIAL_JTAG=n
+CONFIG_ESP_CONSOLE_SECONDARY_NONE=y

@@ -1,0 +1,23 @@
+[Unit]
+Description=ESP32 OLED server/GPU status display
+# The script auto-detects the port and waits for the display internally, so it
+# tolerates the OLED being plugged in late or unplugged at runtime.
+After=multi-user.target
+
+[Service]
+Type=simple
+# --- EDIT THESE for your machine ---------------------------------------------
+# User must be in the 'dialout' group to access /dev/ttyACM* (or run as root).
+User=mfg
+# Absolute path to the script (adjust to where you cloned the repo):
+ExecStart=/usr/bin/python3 /home/mfg/Development/esp/ESP32StatusDisplay/gpu_status.py --interval 2
+# -----------------------------------------------------------------------------
+
+# Keep it running across display replugs / transient nvidia-smi hiccups.
+Restart=always
+RestartSec=5
+# Line-buffer stdout so `journalctl -u gpu-status -f` shows each frame live.
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

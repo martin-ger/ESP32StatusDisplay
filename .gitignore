@@ -1,0 +1,16 @@
+# ESP-IDF build output
+/build/
+
+# IDF Component Manager (downloaded deps + lock file)
+/managed_components/
+/dependencies.lock
+
+# sdkconfig backups — keep sdkconfig itself, it carries the console fix
+sdkconfig.old
+
+# Python
+__pycache__/
+*.pyc
+
+# Claude Code working memory (not project source)
+/memory/
